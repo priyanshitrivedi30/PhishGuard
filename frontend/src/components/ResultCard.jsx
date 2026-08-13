@@ -64,6 +64,29 @@ export default function ResultCard({ result, onReset }) {
         </div>
       </div>
 
+      {scoreData.categories?.length > 0 && (
+        <Section title="Risk breakdown">
+          <div className="category-bars">
+            {scoreData.categories.map((c) => (
+              <div className="category-row" key={c.key}>
+                <div className="category-label">{c.label}</div>
+                <div className="category-track">
+                  <div
+                    className={`category-fill ${RISK_CLASS[
+                      c.band === 'HIGH' ? 'red' : c.band === 'MEDIUM' ? 'orange' : 'green'
+                    ]}`}
+                    style={{ width: `${c.score}%` }}
+                  />
+                </div>
+                <div className={`category-band ${RISK_CLASS[
+                  c.band === 'HIGH' ? 'red' : c.band === 'MEDIUM' ? 'orange' : 'green'
+                ]}`}>{c.band}</div>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+
       {scoreData.reasons?.length > 0 && (
         <Section title="Risk factors">
           <ul className="reasons-list">

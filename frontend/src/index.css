@@ -311,6 +311,56 @@ button {
   word-break: break-all;
 }
 
+/* Category breakdown bars */
+
+.category-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+
+.category-label {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.category-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.category-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.category-fill.high { background: var(--risk-high); }
+.category-fill.med { background: var(--risk-med); }
+.category-fill.low { background: var(--risk-low); }
+
+.category-band {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.category-band.high { color: var(--risk-high); }
+.category-band.med { color: var(--risk-med); }
+.category-band.low { color: var(--risk-low); }
+
 /* Reasons list */
 
 .reasons-list {
