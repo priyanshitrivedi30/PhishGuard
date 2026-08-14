@@ -49,8 +49,20 @@ function Section({ title, children }) {
   )
 }
 
+const AUTH_CLASS = { PASS: 'low', FAIL: 'high', NOT_ANALYZED: 'neutral' }
+
+function AuthBadge({ label, value }) {
+  const cls = AUTH_CLASS[value] || 'neutral'
+  return (
+    <div className="auth-badge">
+      <span className="auth-label">{label}</span>
+      <span className={`auth-value ${cls}`}>{value === 'NOT_ANALYZED' ? 'N/A' : value}</span>
+    </div>
+  )
+}
+
 export default function ResultCard({ result, onReset }) {
-  const { filename, headers, attachments, urls, score: scoreData } = result
+  const { filename, headers, attachments, urls, score: scoreData, authentication } = result
   const color = RISK_COLOR[scoreData.color] || 'var(--text-dim)'
   const badgeClass = RISK_CLASS[scoreData.color] || 'low'
 
@@ -110,6 +122,18 @@ export default function ResultCard({ result, onReset }) {
           <div className="kv-key">Message-ID</div>
           <div className="kv-val">{headers.message_id || '(none)'}</div>
         </div>
+      </Section>
+
+      <Section title="Email authentication">
+        {authentication?.present ? (
+          <div className="auth-badges">
+            <AuthBadge label="SPF" value={authentication.spf} />
+            <AuthBadge label="DKIM" value={authentication.dkim} />
+            <AuthBadge label="DMARC" value={authentication.dmarc} />
+          </div>
+        ) : (
+          <p className="empty-note">No Authentication-Results header found on this message — SPF/DKIM/DMARC could not be evaluated.</p>
+        )}
       </Section>
 
       <Section title={`URL analysis (${urls?.length || 0})`}>

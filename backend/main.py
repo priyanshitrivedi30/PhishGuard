@@ -65,6 +65,7 @@ async def analyze_email(file: UploadFile = File(...)):
         "body_preview": parsed["body_text"][:500],
         "attachments": parsed["attachments"],
         "header_flags": parsed["header_flags"],
+        "authentication": parsed["authentication"],
         "urls": urls,
         "score": score
     }

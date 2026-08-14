@@ -311,6 +311,41 @@ button {
   word-break: break-all;
 }
 
+/* Auth badges */
+
+.auth-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.auth-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.auth-label {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+}
+
+.auth-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auth-value.low { color: var(--risk-low); }
+.auth-value.high { color: var(--risk-high); }
+.auth-value.neutral { color: var(--text-faint); }
+
 /* Category breakdown bars */
 
 .category-bars {

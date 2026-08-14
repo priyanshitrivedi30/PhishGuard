@@ -45,8 +45,14 @@ def _score_identity(header_flags: list) -> tuple[int, list[str]]:
         if flag["type"] == "REPLY_TO_MISMATCH":
             score = max(score, 90)
             reasons.append(f"🔴 {flag['detail']}")
+        elif flag["type"] in ("AUTH_FAIL", "DMARC_FAIL"):
+            score = max(score, 85)
+            reasons.append(f"🔴 {flag['detail']}")
         elif flag["type"] == "MISSING_MESSAGE_ID":
             score = max(score, 40)
+            reasons.append(f"🟡 {flag['detail']}")
+        elif flag["type"] == "AUTH_WEAK":
+            score = max(score, 35)
             reasons.append(f"🟡 {flag['detail']}")
     return min(score, 100), reasons
 

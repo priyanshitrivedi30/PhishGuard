@@ -1,6 +1,7 @@
 import email
 from email import policy
 from email.parser import BytesParser
+from parser.authentication import parse_authentication
 
 
 def parse_email(file_bytes: bytes) -> dict:
@@ -72,6 +73,10 @@ def parse_email(file_bytes: bytes) -> dict:
             "severity": "MEDIUM"
         })
 
+    # Email authentication (SPF/DKIM/DMARC) from Authentication-Results header
+    auth = parse_authentication(msg)
+    flags.extend(auth["flags"])
+
     return {
         "headers": {
             "subject": subject,
@@ -84,5 +89,6 @@ def parse_email(file_bytes: bytes) -> dict:
         "body_text": body[:2000],  # limit for display
         "html_body": html_body[:2000],
         "attachments": attachments,
-        "header_flags": flags
+        "header_flags": flags,
+        "authentication": auth,
     }
